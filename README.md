@@ -102,13 +102,39 @@ Also: Beer Pong, Darts, Skeet Shooting, Rhythm, Arm Wrestling, Balloons, Painter
 
 <br/>
 
+<img src="assets/ola.svg" width="100%" alt="Ola!"/>
+
+**Ola!** is an iPhone app to learn Galician from Spanish, built to prepare for my exchange semester at the Universidade de Santiago de Compostela (January to June 2027). Duolingo, the app I already used for languages, has no Galician course, so I made my own. It covers levels A1 to A2 and some B1 readings, and works fully offline. It is distributed through TestFlight as an internal build, and my cousin, who is also going on exchange to Galicia, uses it with me.
+
+#### Where the content comes from
+
+| Source | Used for |
+|---|---|
+| **Real Academia Galega** | Vocabulary and grammar follow the official Galician standard; the app points to the RAG dictionary for doubts |
+| **Celga certificates** (Xunta de Galicia) | Level and order of the lessons, aligned with the CEFR (Celga 1 is A2) |
+| **Proxecto Nós** and **HiTZ** | Neural Galician voices (VITS) for about 930 audio clips; open licenses |
+| **Apertium** | Open-source machine translation, with unknown words flagged |
+
+The lessons, vocabulary and readings are my own writing, following those references.
+
+#### Under the hood
+
+- **Expo** and **React Native** in **TypeScript**, with Expo Router
+- **SQLite** on the device: content tables are rebuilt when the content changes, while the learner's progress is never touched, with versioned schema migrations
+- **Spaced repetition** based on SM-2 (Anki's algorithm), written as a pure function and tested on its own
+- Written answers ignore case and punctuation but not accents, which change meaning in Galician; an accent-only mistake counts and shows a warning
+- Audio pipeline: speech synthesis in WSL with aHoTTS and mp3 encoding in Python, regenerating only new texts
+- **EAS** builds for TestFlight and over-the-air updates, plus a custom config plugin to strip an unused push entitlement
+
+<br/>
+
 ## Stack
 
 <p>
   <img src="https://skillicons.dev/icons?i=react,ts,js,nodejs,vite,html,css,supabase,postgres,godot,git,github&theme=dark" alt="React, TypeScript, JavaScript, Node.js, Vite, HTML, CSS, Supabase, PostgreSQL, Godot, Git, GitHub"/>
 </p>
 
-Also: Expo, RevenueCat, WebSockets, WebRTC, Chart.js, GitHub Pages, App Store Connect and Google Play Console.
+Also: Expo, SQLite, EAS, RevenueCat, WebSockets, WebRTC, Chart.js, GitHub Pages, App Store Connect and Google Play Console.
 
 <br/>
 
@@ -123,7 +149,7 @@ Also: Expo, RevenueCat, WebSockets, WebRTC, Chart.js, GitHub Pages, App Store Co
 | **[Building AI Agents](https://www.linkedin.com/feed/update/urn:li:activity:7489001229738512384/)** | UCU × Universidad de Buenos Aires, International Week | 2026 |
 | **[Google: Artificial Intelligence and Productivity](https://www.linkedin.com/in/guillermo-gonz%C3%A1lez-toscano/overlay/Certifications/245107177/treasury/)** | Santander | 2025 |
 
-**Languages:** Spanish (native), English (bilingual), Portuguese (professional), Japanese (basic)
+**Languages:** Spanish (native), English (bilingual), Portuguese (professional), Galician (intermediate), Japanese (basic)
 
 <br/>
 
@@ -149,10 +175,12 @@ Soy estudiante de Ingeniería en Informática en la Universidad Católica del Ur
 
 **Party Night.** Juego de fiesta para PC donde cada celular es un control de movimiento. El juego corre en una TV o computadora y cada jugador se une desde el navegador del celu escaneando un QR o con un código de sala, sin instalar nada. A diferencia de otros juegos de este estilo, no se juega con botones en la pantalla: el juego lee el acelerómetro y el giroscopio, como un Wii Remote. Tiene 18 minijuegos para hasta 8 jugadores, entre ellos duelos de sable de luz en 3D, karting con pantalla dividida, bolos con swing real y bartender. Está hecho con Godot 4, un control web en React y TypeScript, y un relay en Node.js con WebSockets; además tiene modo espectador por WebRTC y compensación de demora para jugar a distancia.
 
+**Ola!** App para iPhone para aprender gallego desde el español, que hice para preparar mi intercambio en la Universidade de Santiago de Compostela (enero a junio de 2027): Duolingo no tiene curso de gallego. Cubre A1 y A2, con algunas lecturas B1, y funciona sin conexión. El contenido sigue la norma de la Real Academia Galega y el orden de los certificados Celga de la Xunta; los audios usan voces gallegas neuronales del Proxecto Nós y HiTZ. Está hecha con Expo, React Native, TypeScript y SQLite local, con repetición espaciada tipo SM-2, y se distribuye por TestFlight como build interna.
+
 **Formación.** Ingeniería en Informática (UCU, 2024 – 2029), Cybersecurity Fundamentals (IBM SkillsBuild, 2026), certificación Desarrollador Full Stack (UCU, 2025), cursos de IA Generativa y Multimodal y de Construcción de Agentes de IA (Semana Internacional de la ECI, UCU junto con la Universidad de Buenos Aires, 2026), Google: Artificial Intelligence and Productivity (Santander, 2025).
 
 **Contacto.** guillermogonzalez.t24@gmail.com
 
-**Idiomas.** Español (nativo), inglés (bilingüe), portugués (profesional), japonés (básico).
+**Idiomas.** Español (nativo), inglés (bilingüe), portugués (profesional), gallego (intermedio), japonés (básico).
 
 </details>
